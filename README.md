@@ -1,8 +1,32 @@
 # Image Classification and Model Distillation
 
-This project was independently completed by **Yixuan Huang**, an undergraduate student from university, as part of a major course project in Machine Learning. All code, analysis, and documentation were solely written and maintained by the author.
+An academic machine learning course project independently completed and maintained by **Yixuan Huang**.
 
-This project focuses on comparing two classical machine learning models for image classification tasks—**CNN** and **ResNet**—and introduces the concept of **model distillation**, where a stronger "teacher" model is used to guide the training of a simpler "student" model.
+This repository focuses on image classification using deep learning models, including comparisons between classical convolutional architectures and the application of knowledge distillation techniques for lightweight model compression and performance preservation.
+
+All source code, experiments, analysis, visualizations, and documentation in this repository were independently developed by the author for academic and educational purposes.
+
+## Academic Notice
+
+This repository is released for:
+
+- personal learning,
+- academic reference,
+- non-commercial educational use.
+
+Unauthorized plagiarism, redistribution without attribution, removal of authorship information, or submission of this project as original work by others is strictly prohibited.
+
+Any use, modification, reference, or redistribution of this project or its derivative works must retain clear attribution to the original author.
+
+## Project Overview
+
+This project investigates and compares multiple deep learning models for image classification tasks:
+
+- **SimpleCNN**
+- **ResNet18**
+- **Teacher-Student Distillation Framework**
+
+The project further explores **knowledge distillation**, where a high-capacity teacher model transfers knowledge to a lightweight student model in order to achieve efficient inference while maintaining competitive classification performance.
 
 ## Requirements
 
@@ -14,11 +38,11 @@ The project uses the following Python libraries:
 - `matplotlib`
 - `seaborn`
 
-To install all dependencies, run:
+Install all dependencies with:
 
 ```bash
 pip install -r requirements.txt
-```
+````
 
 ## Training Results
 
@@ -32,9 +56,9 @@ pip install -r requirements.txt
 | Student (Distillation)    | 98.72%        |
 | Student (No Distillation) | 98.64%        |
 
-> 🔍 Knowledge Distillation improves student accuracy from **98.64% → 98.72%**, closely matching the teacher's performance.
+Knowledge distillation improves the student model performance from **98.64%** to **98.72%**, achieving performance very close to the teacher network.
 
-### Training Loss Curves (Epochs = 5)
+### Final Training Loss
 
 | Model                  | Final Training Loss |
 | ---------------------- | ------------------- |
@@ -44,29 +68,52 @@ pip install -r requirements.txt
 | Student (Distillation) | 0.1191              |
 | Student (No Distill)   | 0.0193              |
 
-## Classification Reports
+## Model Analysis
 
-### 🧩 SimpleCNN
+### SimpleCNN
 
-- Test Accuracy: **77.23%**
-- Struggled with digits like 2, 5, and 7 (lower F1-scores)
-- Weighted average F1-score: **77.36%**
+* Lightweight convolutional architecture
+* Faster training and lower computational cost
+* Lower classification performance on complex digit categories
 
-### 🧩 ResNet18
+### ResNet18
 
-- Test Accuracy: **81.91%**
-- Improved precision and recall on most classes
-- Weighted average F1-score: **82.70%**
+* Deeper residual network architecture
+* Improved feature extraction capability
+* Higher precision and recall across most classes
 
-### 🧩 Distilled Student
+### Distilled Student Model
 
-- Test Accuracy: **98.72%**
-- Very close to teacher model (98.81%)
-- Great generalization in small model
+* Compact model with strong generalization performance
+* Successfully preserves teacher knowledge through distillation
+* Achieves near-teacher accuracy with significantly reduced complexity
 
-## Summary
+## Conclusion
 
-- **SimpleCNN** is a fast and lightweight model but has limited accuracy.
-- **ResNet18** offers improved accuracy with deeper architecture.
-- **Knowledge Distillation** enables a **compact model** to retain high accuracy with much fewer parameters.
-- Distillation effectively **compresses** the teacher model without significant loss in performance.
+This project demonstrates:
+
+* the effectiveness of convolutional neural networks for image classification;
+* the performance advantages of residual architectures;
+* the practical value of knowledge distillation for lightweight deployment scenarios.
+
+Experimental results show that model distillation enables smaller models to maintain high classification accuracy while significantly reducing model complexity.
+
+## License
+
+This project is distributed under the:
+
+ACADEMIC ATTRIBUTION AND RESTRICTED USE LICENSE
+Version 1.0.0
+
+See the `LICENSE` file for full license terms.
+
+## Attribution
+
+If you use, modify, reference, or redistribute this project or any substantial portion of it, you must provide clear attribution:
+
+> Based on work by Yixuan Huang
+
+## Author
+
+Yixuan Huang
+Email: `yixnhuang@gmail.com`
