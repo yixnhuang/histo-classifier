@@ -100,9 +100,10 @@ Experimental results show that model distillation enables smaller models to main
 
 ## License
 
-This project is distributed under the `MIT License`.
+Copyright 2025 Yixuan Huang
 
-See the `LICENSE` file for full license terms.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
 
 ## Attribution
 
