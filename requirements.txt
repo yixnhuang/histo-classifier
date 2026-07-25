@@ -1,5 +1,6 @@
 scikit-learn
 medmnist
+torch
 torchvision
 matplotlib
 seaborn
