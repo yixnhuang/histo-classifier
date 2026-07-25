@@ -1,117 +1,96 @@
-# Image Classification and Model Distillation
+# Histopathology Classification and Distillation
 
-An academic machine learning course project independently completed and maintained by **Yixuan Huang**.
+A pair of PyTorch image-classification experiments covering PathMNIST tissue
+classification and MNIST knowledge distillation. The project compares compact
+CNNs, ResNet18, and teacher-student training for accuracy and model efficiency.
 
-This repository focuses on image classification using deep learning models, including comparisons between classical convolutional architectures and the application of knowledge distillation techniques for lightweight model compression and performance preservation.
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Complete-success.svg)](#project-status)
+[![Python](https://img.shields.io/badge/Python-PyTorch-informational.svg)](#requirements)
 
-All source code, experiments, analysis, visualizations, and documentation in this repository were independently developed by the author for academic and educational purposes.
+## Overview
 
-## Academic Notice
+The first experiment compares a simple convolutional network with ResNet18 on
+PathMNIST, a histopathology image dataset distributed through MedMNIST. The
+second experiment evaluates teacher-student knowledge distillation on MNIST,
+comparing a distilled student with the same student architecture trained
+without distillation.
 
-This repository is released for:
+These are separate experiments in the same repository. The reported PathMNIST
+and MNIST results should not be interpreted as measurements from one shared
+dataset or training pipeline.
 
-- personal learning,
-- academic reference,
-- non-commercial educational use.
+## Experiments
 
-Unauthorized plagiarism, redistribution without attribution, removal of authorship information, or submission of this project as original work by others is strictly prohibited.
+### PathMNIST Classification
 
-Any use, modification, reference, or redistribution of this project or its derivative works must retain clear attribution to the original author.
+- Dataset: PathMNIST through MedMNIST.
+- Models: SimpleCNN and ResNet18.
+- Script: `CNN_ResNet_on_MedMNIST.py`.
 
-## Project Overview
+| Model | Test Accuracy |
+|---|---:|
+| SimpleCNN | 77.23% |
+| ResNet18 | 81.91% |
 
-This project investigates and compares multiple deep learning models for image classification tasks:
+### MNIST Knowledge Distillation
 
-- **SimpleCNN**
-- **ResNet18**
-- **Teacher-Student Distillation Framework**
+- Dataset: MNIST through torchvision.
+- Models: teacher CNN, distilled student, and independently trained student.
+- Script: `teacher_student_distillation.py`.
 
-The project further explores **knowledge distillation**, where a high-capacity teacher model transfers knowledge to a lightweight student model in order to achieve efficient inference while maintaining competitive classification performance.
+| Model | Test Accuracy |
+|---|---:|
+| Teacher CNN | 98.81% |
+| Student with distillation | 98.72% |
+| Student without distillation | 98.64% |
+
+The recorded experiment shows a small accuracy improvement for the distilled
+student. Results may vary with environment, initialization, and training settings.
 
 ## Requirements
 
-The project uses the following Python libraries:
+- Python 3
+- PyTorch
+- torchvision
+- MedMNIST
+- scikit-learn
+- matplotlib
+- seaborn
 
-- `scikit-learn`
-- `medmnist`
-- `torchvision`
-- `matplotlib`
-- `seaborn`
-
-Install all dependencies with:
+Install the listed dependencies with:
 
 ```bash
 pip install -r requirements.txt
-````
+```
 
-## Training Results
+PyTorch must also be installed for the target operating system and accelerator.
 
-### Accuracy Summary
+## Usage
 
-| Model                     | Test Accuracy |
-| ------------------------- | ------------- |
-| SimpleCNN                 | 77.23%        |
-| ResNet18                  | 81.91%        |
-| Teacher CNN               | 98.81%        |
-| Student (Distillation)    | 98.72%        |
-| Student (No Distillation) | 98.64%        |
+Run the experiments independently:
 
-Knowledge distillation improves the student model performance from **98.64%** to **98.72%**, achieving performance very close to the teacher network.
+```bash
+python CNN_ResNet_on_MedMNIST.py
+python teacher_student_distillation.py
+```
 
-### Final Training Loss
+Both scripts download their respective datasets at runtime. Generated datasets,
+checkpoints, and plots should remain outside version control.
 
-| Model                  | Final Training Loss |
-| ---------------------- | ------------------- |
-| SimpleCNN              | 0.2575              |
-| ResNet18               | 0.1582              |
-| Teacher CNN            | 0.0123              |
-| Student (Distillation) | 0.1191              |
-| Student (No Distill)   | 0.0193              |
+## Project Status
 
-## Model Analysis
-
-### SimpleCNN
-
-* Lightweight convolutional architecture
-* Faster training and lower computational cost
-* Lower classification performance on complex digit categories
-
-### ResNet18
-
-* Deeper residual network architecture
-* Improved feature extraction capability
-* Higher precision and recall across most classes
-
-### Distilled Student Model
-
-* Compact model with strong generalization performance
-* Successfully preserves teacher knowledge through distillation
-* Achieves near-teacher accuracy with significantly reduced complexity
-
-## Conclusion
-
-This project demonstrates:
-
-* the effectiveness of convolutional neural networks for image classification;
-* the performance advantages of residual architectures;
-* the practical value of knowledge distillation for lightweight deployment scenarios.
-
-Experimental results show that model distillation enables smaller models to maintain high classification accuracy while significantly reducing model complexity.
+Complete. The repository preserves the experiment code and recorded results for
+educational and portfolio reference.
 
 ## License
 
 Copyright 2025 Yixuan Huang
 
-This project is licensed under the MIT License.
-See the [LICENSE](LICENSE) file for details.
+Distributed under the [MIT License](LICENSE). Dataset and framework components
+remain under their respective licenses and terms.
 
-## Attribution
+## Contact
 
-If you use, modify, reference, or redistribute this project or any substantial portion of it, you must provide clear attribution:
-
-> Based on work by Yixuan Huang
-
-## Author
-
-Yixuan Huang
-Email: `yixnhuang@gmail.com`
+- Website: [yixuanhuang.com](https://yixuanhuang.com)
+- Email: [yixnhuang@gmail.com](mailto:yixnhuang@gmail.com)
