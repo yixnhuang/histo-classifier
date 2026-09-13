@@ -5,7 +5,7 @@ fine-tuned ResNet18 on PathMNIST histopathology tiles, and teacher–student
 knowledge distillation on MNIST. Each is one script, runs end to end, and
 downloads its own data.
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Complete-success.svg)](#project-status)
 [![Python](https://img.shields.io/badge/Python-PyTorch-informational.svg)](#requirements)
 
@@ -77,7 +77,7 @@ Complete. Two finished experiments, each small enough to read in full.
 
 Copyright 2025 Yixuan Huang
 
-Distributed under the [MIT License](LICENSE). PathMNIST, MedMNIST, MNIST and
+Distributed under the [Apache License 2.0](LICENSE). PathMNIST, MedMNIST, MNIST and
 PyTorch remain under their own licenses and citation requirements — if you use
 MedMNIST in published work, cite it as its authors ask.
 
